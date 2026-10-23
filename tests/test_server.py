@@ -138,6 +138,14 @@ def test_build_params_defaults():
     assert p["rptlimit"] == "100"
 
 
+def test_build_params_receiver_uses_reporter_callsign():
+    # regression: the API ignores 'receiverCallsign'; the working param is
+    # 'reporterCallsign' (verified live 2026-10-23)
+    p = server._build_params({"callsign": "K5TRW"}, "K5TRW", sender=False, receiver=True)
+    assert p["reporterCallsign"] == "K5TRW"
+    assert "receiverCallsign" not in p
+
+
 def test_build_params_mode_hours_limit():
     p = server._build_params({"mode": "FT8", "hours": 2, "limit": 500}, "K1JT", sender=True, receiver=False)
     assert p["mode"] == "FT8"

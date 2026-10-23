@@ -256,11 +256,13 @@ async def list_tools() -> list[types.Tool]:
 
 
 def _build_params(arguments: dict, callsign: str, sender: bool, receiver: bool) -> dict:
+    # NB: the retrieval API's receiver-side param is spelled 'reporterCallsign'
+    # (the documented 'receiverCallsign' is silently ignored and returns nothing).
     params: dict[str, str] = {"rronly": "1", "noactive": "1"}
     if sender:
         params["senderCallsign"] = callsign
     if receiver:
-        params["receiverCallsign"] = callsign
+        params["reporterCallsign"] = callsign
     mode = (arguments.get("mode") or "").strip()
     if mode:
         params["mode"] = mode
