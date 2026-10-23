@@ -1,0 +1,39 @@
+[project]
+name = "pskreporter-mcp"
+version = "0.1.0"
+description = "MCP server over the PSK Reporter amateur-radio propagation network (reception reports, monitors, best-frequency)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "petrarka" }]
+keywords = ["mcp", "ham-radio", "pskreporter", "ft8", "propagation", "hf", "claude", "llm"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Ham Radio",
+]
+dependencies = [
+    "mcp>=1.3.0,<2",
+    "httpx>=0.27.0",
+    "starlette>=0.36",
+    "uvicorn>=0.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.23"]
+
+[project.urls]
+Homepage = "https://github.com/petrarka/pskreporter-mcp"
+Issues = "https://github.com/petrarka/pskreporter-mcp/issues"
+
+[project.scripts]
+pskreporter-mcp = "server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["."]
